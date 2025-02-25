@@ -59,7 +59,7 @@ A tabela **Manutencao** controla as manutenções realizadas nos produtos.
   - `tecnico_responsavel`: Técnico responsável pela manutenção.
 
 ### 6. **Funcionário**
-A tabela **Funcionário** mantém o registro dos funcionários que lidam com os produtos.
+A tabela **Funcionário** mantém o registro dos funcionários da empresa que lidam com os produtos, mas **nem todos os funcionários** serão usuários do sistema.
 
 - **Campos**:
   - `id`: ID do funcionário.
@@ -69,15 +69,18 @@ A tabela **Funcionário** mantém o registro dos funcionários que lidam com os 
   - `telefone`: Número de telefone.
   - `data_admissao`: Data de contratação.
 
-### 7. **Relatório de Estoque**
-A tabela **Relatório de Estoque** é utilizada para gerar relatórios sobre o status dos produtos.
+### 7. **Usuário**
+A tabela **Usuário** é para controlar os **usuários do sistema**, que podem ser tanto funcionários quanto outros usuários da empresa com acesso ao sistema. Nem todos os **funcionários** precisarão ser usuários.
 
 - **Campos**:
-  - `id`: ID do relatório.
-  - `tipo`: Tipo de relatório (ex: "Estoque Atual", "Movimentações", etc.).
-  - `data_geracao`: Data de geração.
-  - `conteudo`: Conteúdo do relatório.
-  - `responsavel`: Responsável pela geração do relatório.
+  - `id`: ID do usuário.
+  - `nome`: Nome do usuário.
+  - `email`: E-mail de contato.
+  - `senha`: Senha para acessar o sistema.
+  - `cargo`: Cargo do usuário (associado ao cargo do funcionário).
+  - `funcionario_id`: ID do funcionário (caso o usuário seja um funcionário).
+  - `data_criacao`: Data de criação do usuário.
+  - `status`: Status do usuário (ativo ou inativo).
 
 ### 8. **Equipamento com Defeito**
 A tabela **Equipamento com Defeito** controla os produtos que estão com defeito ou fora de operação.
@@ -89,6 +92,8 @@ A tabela **Equipamento com Defeito** controla os produtos que estão com defeito
   - `descricao_defeito`: Descrição do defeito.
   - `status_defeito`: Status do defeito ("Em análise", "Em manutenção", etc.).
   - `data_conclusao`: Data de conclusão.
+
+---
 
 ## Funcionalidades
 
@@ -102,8 +107,12 @@ A tabela **Equipamento com Defeito** controla os produtos que estão com defeito
 ### Controle de Equipamentos com Defeito
 - Acompanhe o status dos produtos com defeito, registrando manutenções realizadas ou a necessidade de substituição.
 
-### Relatórios de Estoque
-- Gere relatórios detalhados sobre o estoque e movimentações dos produtos, para facilitar o acompanhamento.
+### Gestão de Funcionários e Usuários
+- **Funcionários**: Registre os dados dos funcionários, mas nem todos precisam ter acesso ao sistema.
+- **Usuários**: Controle de usuários que têm acesso ao sistema, incluindo **funcionários** e outras pessoas autorizadas, como gestores ou supervisores.
 
-### Gestão de Funcionários
-- Controle e registre informações sobre os funcionários responsáveis pelas movimentações e manutenções dos produtos.
+---
+
+Essa estrutura agora reflete um controle mais eficiente de **usuários** (aqueles com acesso ao sistema) e **funcionários** (aqueles que trabalham na empresa, mas nem todos têm acesso ao sistema). Além disso, removi o modelo de **Relatório de Estoque** conforme solicitado.
+
+Se precisar de mais algum ajuste, só me avisar!
