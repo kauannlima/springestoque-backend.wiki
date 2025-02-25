@@ -56,7 +56,6 @@ A tabela **Manutencao** controla as manutenções realizadas nos produtos.
   - `tipo`: Tipo de manutenção ("Preventiva" ou "Corretiva").
   - `descricao`: Descrição do serviço realizado.
   - `status`: Status da manutenção ("Em andamento" ou "Concluída").
-  - `tecnico_responsavel`: Técnico responsável pela manutenção.
 
 ### 6. **Funcionário**
 A tabela **Funcionário** mantém o registro dos funcionários da empresa que lidam com os produtos, mas **nem todos os funcionários** serão usuários do sistema.
@@ -102,7 +101,7 @@ A tabela **Equipamento com Defeito** controla os produtos que estão com defeito
 - **Uso Interno**: Registre a saída de produtos para uso interno, associando-os ao setor de destino (ex: TI, Manutenção).
 
 ### Manutenção de Equipamentos
-- Registre e acompanhe as manutenções realizadas nos produtos, com informações detalhadas sobre o técnico responsável e o status da manutenção.
+- Registre e acompanhe as manutenções realizadas nos produtos, sem a necessidade de associar um técnico responsável.
 
 ### Controle de Equipamentos com Defeito
 - Acompanhe o status dos produtos com defeito, registrando manutenções realizadas ou a necessidade de substituição.
@@ -110,9 +109,3 @@ A tabela **Equipamento com Defeito** controla os produtos que estão com defeito
 ### Gestão de Funcionários e Usuários
 - **Funcionários**: Registre os dados dos funcionários, mas nem todos precisam ter acesso ao sistema.
 - **Usuários**: Controle de usuários que têm acesso ao sistema, incluindo **funcionários** e outras pessoas autorizadas, como gestores ou supervisores.
-
----
-
-Essa estrutura agora reflete um controle mais eficiente de **usuários** (aqueles com acesso ao sistema) e **funcionários** (aqueles que trabalham na empresa, mas nem todos têm acesso ao sistema). Além disso, removi o modelo de **Relatório de Estoque** conforme solicitado.
-
-Se precisar de mais algum ajuste, só me avisar!
