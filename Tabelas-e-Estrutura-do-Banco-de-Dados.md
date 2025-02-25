@@ -94,5 +94,5 @@
 
 Abaixo está o diagrama das tabelas e relacionamentos no banco de dados para o controle de equipamentos eletrônicos.
 
-![Diagrama do Banco de Dados](https://github.com/kauannlima/springestoque-backend/wiki/assets/diagrama.png)
+![Diagrama do Banco de Dados](https://raw.githubusercontent.com/kauannlima/springestoque-backend/main/wiki/assets/diagrama.png)
 
