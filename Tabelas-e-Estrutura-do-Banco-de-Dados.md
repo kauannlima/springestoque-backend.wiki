@@ -3,7 +3,6 @@
    - **Campos**:
      - `id` (ID do produto)
      - `nome` (Nome do produto, ex: "Smartphone Samsung Galaxy S21")
-     - `marca` (Marca do produto, ex: "Samsung", "Apple", "LG")
      - `categoria_id` (ID da categoria, referenciando a tabela de categorias)
      - `descricao` (Descrição detalhada do produto)
      - `quantidade_em_estoque` (Quantidade disponível no estoque)
