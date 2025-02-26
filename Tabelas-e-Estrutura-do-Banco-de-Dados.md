@@ -11,14 +11,7 @@
      - `data_aquisicao` (Data de aquisição ou entrada no estoque)
      - `status` (Estado do produto: "Novo", "Usado", "Recondicionado", "Em Manutenção", "Defeito", etc.)
 
-### 2. **Categoria**
-   - **Descrição**: Classificação dos produtos (para facilitar a organização).
-   - **Campos**:
-     - `id` (ID da categoria)
-     - `nome` (Nome da categoria, ex: "Smartphones", "Notebooks", "Acessórios")
-     - `descricao` (Descrição detalhada da categoria)
-
-### 3. **Fornecedor**
+### 2. **Fornecedor**
    - **Descrição**: Empresas ou pessoas fornecedoras dos produtos.
    - **Campos**:
      - `id` (ID do fornecedor)
@@ -27,7 +20,7 @@
      - `telefone` (Número de telefone)
      - `email` (E-mail de contato)
 
-### 4. **MovimentacaoEstoque**
+### 3. **MovimentacaoEstoque**
    - **Descrição**: Registra as movimentações de entrada (compra) e saída (uso interno) de equipamentos do estoque.
    - **Campos**:
      - `id` (ID da movimentação)
@@ -38,7 +31,7 @@
      - `responsavel_id` (ID do funcionário responsável pela movimentação, associando com a tabela de funcionários)
      - `setor_destino_id` (ID do setor de destino, associando com a tabela de setores)
 
-### 5. **Manutencao**
+### 4. **Manutencao**
    - **Descrição**: Controle das manutenções realizadas nos equipamentos.
    - **Campos**:
      - `id` (ID da manutenção)
@@ -50,7 +43,7 @@
      - `status` (Status da manutenção: "Em andamento", "Concluída")
      - `responsavel_id` (ID do funcionário responsável pela manutenção, associando com a tabela de funcionários)
 
-### 6. **Funcionario**
+### 5. **Funcionario**
    - **Descrição**: Funcionários responsáveis pelo controle e movimentação dos produtos.
    - **Campos**:
      - `id` (ID do funcionário)
@@ -60,7 +53,7 @@
      - `telefone` (Telefone de contato)
      - `data_admissao` (Data de contratação)
 
-### 7. **Usuario**
+### 6. **Usuario**
    - **Descrição**: Usuários do sistema, vinculados aos funcionários.
    - **Campos**:
      - `id` (ID do usuário)
@@ -68,7 +61,7 @@
      - `usuario` (Nome de usuário para login)
      - `senha` (Senha do usuário)
 
-### 8. **Setor**
+### 7. **Setor**
    - **Descrição**: Setores da empresa para onde os produtos podem ser direcionados.
    - **Campos**:
      - `id` (ID do setor)
