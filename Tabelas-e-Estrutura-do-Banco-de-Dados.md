@@ -1,28 +1,25 @@
 ### 1. **Produto**
    - **Descrição**: Equipamentos eletrônicos em estoque.
    - **Campos**:
-     - id (ID do produto)
-     - nome (Nome do produto, ex: "Smartphone Samsung Galaxy S21")
-     - categoria_id (ID da categoria, referenciando a tabela de categorias)
-     - descricao (Descrição detalhada do produto)
-     - quantidade_em_estoque (Quantidade disponível no estoque)
-     - serial_number (Número de série único para rastreamento)
-     - fornecedor_id (ID do fornecedor, referenciando a tabela de fornecedores)
-     - data_aquisicao (Data de aquisição ou entrada no estoque)
-     - status (Estado do produto: "Novo", "Usado", "Recondicionado", "Em Manutenção", "Defeito", etc.)
+     - id (ID do produto) nullable = false
+     - nome (Nome do produto, ex: "Smartphone Samsung Galaxy S21") nullable = false
+     - categoria_id (ID da categoria, referenciando a tabela de categorias) nullable = false
+     - descricao (Descrição detalhada do produto
+     - quantidade_em_estoque (Quantidade disponível no estoque) nullable = false
+     - fornecedor_id (ID do fornecedor, referenciando a tabela de fornecedores) nullable = false
 
 ### 2. **Categoria**
    - **Descrição**: Classificação dos produtos (para facilitar a organização).
    - **Campos**:
-     - id (ID da categoria)
-     - nome (Nome da categoria, ex: "Smartphones", "Notebooks", "Acessórios")
+     - id (ID da categoria) nullable = false
+     - nome (Nome da categoria, ex: "Smartphones", "Notebooks", "Acessórios") nullable = false
      - descricao (Descrição detalhada da categoria)
 
 ### 3. **Fornecedor**
    - **Descrição**: Empresas ou pessoas fornecedoras dos produtos.
    - **Campos**:
-     - id (ID do fornecedor)
-     - nome (Nome do fornecedor)
+     - id (ID do fornecedor) nullable = false
+     - nome (Nome do fornecedor) nullable = false
      - endereco (Endereço do fornecedor)
      - telefone (Número de telefone)
      - email (E-mail de contato)
@@ -30,13 +27,13 @@
 ### 4. **MovimentacaoEstoque**
    - **Descrição**: Registra as movimentações de entrada (compra) e saída (uso interno) de equipamentos do estoque.
    - **Campos**:
-     - id (ID da movimentação)
-     - produto_id (ID do produto, associando com a tabela de produtos)
-     - quantidade (Quantidade movimentada)
-     - tipo (Tipo de movimentação: "Compra" (entrada) ou "Uso Interno" (saída))
-     - data (Data da movimentação)
-     - responsavel_id (ID do funcionário responsável pela movimentação, associando com a tabela de funcionários)
-     - setor_destino_id (ID do setor de destino, associando com a tabela de setores)
+     - id (ID da movimentação) nullable = false
+     - produto_id (ID do produto, associando com a tabela de produtos) nullable = false
+     - quantidade_movimentada(Quantidade movimentada) nullable = false
+     - tipo_de_movimentacao(Tipo de movimentação: "Compra" (entrada) ou "Uso Interno" (saída)) nullable = false
+     - data_da_movimentacao (Data da movimentação) nullable = false
+     - funcionario_id (ID do funcionário responsável pela movimentação, associando com a tabela de funcionários) nullable = false
+     - setor_destino_id (ID do setor de destino, associando com a tabela de setores) 
 
 ### 5. **Manutencao**
    - **Descrição**: Controle das manutenções realizadas nos equipamentos.
@@ -48,7 +45,7 @@
      - tipo (Tipo de manutenção: "Preventiva", "Corretiva")
      - descricao (Descrição do serviço realizado)
      - status (Status da manutenção: "Em andamento", "Concluída")
-     - responsavel_id (ID do funcionário responsável pela manutenção, associando com a tabela de funcionários)
+     - funcionario_id (ID do funcionário responsável pela manutenção, associando com a tabela de funcionários)
 
 ### 6. **Funcionario**
    - **Descrição**: Funcionários responsáveis pelo controle e movimentação dos produtos.
@@ -58,14 +55,13 @@
      - cargo (Cargo do funcionário, ex: "Gerente", "Estoquista", "Técnico", etc.)
      - email (E-mail de contato)
      - telefone (Telefone de contato)
-     - data_admissao (Data de contratação)
 
 ### 7. **Usuario**
    - **Descrição**: Usuários do sistema, vinculados aos funcionários.
    - **Campos**:
      - id (ID do usuário)
      - funcionario_id (ID do funcionário, associando com a tabela de funcionários)
-     - usuario (Nome de usuário para login)
+     - nome_do_usuario (Nome de usuário para login)
      - senha (Senha do usuário)
 
 ### 8. **Setor**
@@ -74,6 +70,11 @@
      - id (ID do setor)
      - nome (Nome do setor, ex: "TI", "Manutenção", "Vendas")
 
+### 9. **Cargo**
+   - **Descrição**: Cargos da empresa dos Responsáveis / Funcionários.
+   - **Campos**:
+     - id (ID do setor)
+     - nome (Nome do setor, ex: "TI", "Manutenção", "Vendas")
 ---
 ### Funcionalidades para o Controle Interno de Equipamentos Eletrônicos:
 
