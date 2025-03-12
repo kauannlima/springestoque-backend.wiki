@@ -62,6 +62,7 @@
      - id (ID do usuário)
      - funcionario_id (ID do funcionário, associando com a tabela de funcionários)
      - nome_do_usuario (Nome de usuário para login)
+     - email (E-mail do usuário)
      - senha (Senha do usuário)
 
 ### 8. **Setor**
