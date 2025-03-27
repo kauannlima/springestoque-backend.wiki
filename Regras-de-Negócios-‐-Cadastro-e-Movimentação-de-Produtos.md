@@ -39,31 +39,43 @@ O sistema permite registrar três tipos principais de movimentação que afetam 
 
 ---
 
-### Resumo do Fluxo
+### Exclusão de Movimentação de Estoque
 
-- **Cadastro de produto** define a quantidade inicial de estoque.
+Quando uma movimentação de **ENTRADA** é registrada e posteriormente excluída, o estoque deve ser atualizado de forma adequada:
+
+1. **Exclusão de Movimentação de ENTRADA**:
+    - **Processo**: Ao excluir uma movimentação de **ENTRADA**, a quantidade adicionada ao estoque é **subtraída** do estoque atual.
+    - **Exemplo**: Se o estoque inicial de um produto é **100 unidades** e uma movimentação de **ENTRADA** de **20 unidades** foi registrada (estoque atualizado para **120 unidades**), ao excluir a movimentação de **ENTRADA**, o estoque volta a **100 unidades**.
+    
+2. **Verificação de Estoque Insuficiente para Exclusão de ENTRADA**:
+    - Antes de excluir uma movimentação de **ENTRADA**, o sistema verifica se o estoque do produto é **suficiente** para realizar a exclusão.
+    - **Exemplo de erro de estoque insuficiente**:
+        - Se o estoque atual do produto é **10 unidades** e uma movimentação de **ENTRADA** de **30 unidades** foi registrada (atualizando o estoque para **40 unidades**), tentar excluir a movimentação de **ENTRADA** de **30 unidades** não será possível, pois o estoque seria reduzido para **-20 unidades**, o que não é permitido.
+        - **Exceção**: Se o estoque não for suficiente para realizar a exclusão da movimentação de **ENTRADA**, o sistema lança a exceção **Estoque Insuficiente**, impedindo a exclusão.
+
+3. **Cancelamento de Movimentação**:
+    - **Se a movimentação for de ENTRADA**, o estoque é **reduzido** pela quantidade movimentada ao excluir a movimentação.
+    - **Se a movimentação for de SAÍDA**, o estoque é **aumentado** pela quantidade movimentada ao excluir a movimentação.
+
+---
+
+### Resumo do Fluxo de Movimentação e Exclusão
+
+- **Cadastro de produto** define a quantidade inicial de estoque (sempre com 0 unidades).
 - Movimentações de **ENTRADA** aumentam a quantidade em estoque.
 - Movimentações de **SAÍDA** e **MANUTENÇÃO** diminuem a quantidade em estoque:
   - **SAÍDA**: diminui diretamente o estoque (com a restrição de que não pode ser inferior à quantidade disponível no estoque).
   - **MANUTENÇÃO**: diminui o estoque temporariamente, mas as unidades são **reabastecidas** quando a manutenção for concluída.
+- Exclusão de movimentação:
+  - **ENTRADA**: ao excluir, a quantidade adicionada ao estoque é **subtraída** do estoque.
+  - **SAÍDA**: ao excluir, a quantidade retirada do estoque é **adicionada** de volta ao estoque.
+  - A exclusão de **ENTRADA** é impedida se o estoque não for suficiente para reverter a movimentação, resultando em uma exceção **Estoque Insuficiente**.
 
 ---
 
-### Exemplo de Fluxo de Movimentação
+### Exemplo de Fluxo de Movimentação e Exclusão
 
-1. Cadastro de **Produto A** com 50 unidades no estoque.
-2. Movimentação de **ENTRADA** de 30 unidades: Estoque do Produto A = 50 + 30 = 80 unidades.
-3. Movimentação de **SAÍDA** de 10 unidades: Estoque do Produto A = 80 - 10 = 70 unidades.
-4. Tentativa de **SAÍDA** de 80 unidades falha (estoque insuficiente).
-5. Movimentação de **MANUTENÇÃO** de 20 unidades: Estoque do Produto A = 70 - 20 = 50 unidades.
-6. Após **Conclusão** da manutenção, as 20 unidades retiradas são adicionadas de volta ao estoque: Estoque do Produto A = 50 + 20 = 70 unidades.
-
----
-
-### Considerações Finais
-
-- As movimentações de **ENTRADA** e **SAÍDA** alteram diretamente a quantidade de estoque.
-- As movimentações de **MANUTENÇÃO** alteram o estoque apenas temporariamente e são revertidas quando a manutenção é concluída.
-- **SAÍDA** não será permitida se a quantidade do produto no estoque for inferior à quantidade solicitada para retirada.
-
-Essas regras asseguram que o estoque de produtos seja gerenciado de forma precisa e consistente ao longo do tempo.
+1. Cadastro de **Produto A** com **100 unidades** no estoque.
+2. Movimentação de **ENTRADA** de **20 unidades**: Estoque do Produto A = 100 + 20 = **120 unidades**.
+3. Tentativa de **excluir a movimentação de ENTRADA** de 20 unidades: Estoque do Produto A = 120 - 20 = **100 unidades**.
+4. Se o estoque fosse **insuficiente** para excluir a movimentação de ENTRADA (ex: estoque atual de 10 unidades e movimentação de 30 unidades), a exclusão falharia e uma exceção de **Estoque Insuficiente** seria gerada.
