@@ -40,9 +40,9 @@
    - **Campos**:
      - id (ID da manutenção)
      - produto_id (ID do produto)
+     - quantidade_manutencao(Quantidade em Manutenção) nullable = false
      - data_inicio (Data de início da manutenção)
      - data_fim (Data de conclusão da manutenção)
-     - tipo (Tipo de manutenção: "Preventiva", "Corretiva")
      - descricao (Descrição do serviço realizado)
      - status (Status da manutenção: "Em andamento", "Concluída")
 
