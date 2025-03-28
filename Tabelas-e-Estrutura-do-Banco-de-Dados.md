@@ -45,7 +45,6 @@
      - tipo (Tipo de manutenção: "Preventiva", "Corretiva")
      - descricao (Descrição do serviço realizado)
      - status (Status da manutenção: "Em andamento", "Concluída")
-     - funcionario_id (ID do funcionário responsável pela manutenção, associando com a tabela de funcionários)
 
 ### 6. **Funcionario**
    - **Descrição**: Funcionários responsáveis pelo controle e movimentação dos produtos.
